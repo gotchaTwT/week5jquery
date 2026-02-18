@@ -1,0 +1,114 @@
+<!-- <html>
+<head>
+    <script src="jquery.js"></script>
+</head>
+
+<body style="margin:0; background-color: rgb(34, 139, 34);">
+
+    <h1 id="name1" style="position:fixed; top:10px; left:20px; color:orange; cursor:pointer;">
+        Johnree Mathew
+    </h1>
+
+    <h1 id="name2" style="position:fixed; top:10px; right:20px; color:blue; cursor:pointer;">
+        Go
+    </h1>
+
+    <script>
+        $(document).ready(function(){
+
+            $('#name1').mouseenter(function(){
+                $('#name1').animate(
+                    { top: '500px', left: '45%' },
+                    600,
+                    function () {
+                        $('#name1').css({ left: '20px' });
+                    });
+
+                $('body').css('background-color', 'lightblue');
+                $('#name1').css('color', 'white');
+            });
+
+            $('#name2').mouseenter(function(){
+                $('#name2).animate(
+                    { top: '500px', left: '45%' },
+                    600,
+                    function () {
+                        $('#name2).css({ left: 'auto', right: '20px' });
+                    });
+
+                $('body').css('background-color', 'blue');
+                $('#name2').css('color', 'cyan');
+            });
+
+        });
+    </script>
+
+</body>
+</html> -->
+
+<!-- <html>
+    <head>
+        <script src="jquery.js"></script>
+    </head>
+    <body>
+        <h1></h1>
+        <p style="display:none">HELLO WORLD</p>
+        <input id = "val1" type="text"><p></p><br>
+        <input id = "val2" type="text"><p></p><br>
+        <button id="clear" style="display: none">CLEAR</button><br>
+        <button id = "btn2">GET TEXT</button>
+        
+
+        <script>
+            $(document).ready(function() {
+                $("button").click(function() {
+                    var str1;
+                    var str2;
+                    
+                    str1 = $("#val1").val();
+                    str2 = $("#val2").val();
+
+                    $("h1").text(str1 - str2);
+                });
+            });
+        </script>
+    </body>
+</html>
+
+<html>
+    <head>
+        <script src="jquery.js"></script>
+    </head>
+    <body>
+        <h1></h1>
+        <p style="display:none">HELLO WORLD</p>
+        <input type="text">
+        <button id="clear" style="display: none">CLEAR</button><br>
+        <button id = "btn2">GET TEXT</button>
+        
+
+        <script>
+            $(document).ready(function() {
+                // showing and hiding btn
+                $("input").on('input', function(){
+                    if($("input").val().length > 0) {
+                        $("#clear").show();
+                    }else{
+                        $("#clear").hide();
+                    }
+                });
+                // showing input
+                $("#btn2").click(function(){
+                    $("h1").text(
+                        $("input").val());
+                });
+                // clearing and hiding clear btn all
+                $("#clear").click(function(){
+                        $("input").val("")
+                        $("h1").text("");
+                        $("#clear").hide();
+                });
+            });
+        </script>
+    </body>
+</html> -->

@@ -1,0 +1,194 @@
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="jquery.js""></script>
+    <title>Document</title>
+</head>
+<body>
+    Enter Name : <input type="text" id="name">
+    <button id="add">ADD DATA</button>
+    <br><br>
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+        </tr>
+        <script>
+            $(document).ready(function() {
+                $("#add").click(function() {
+                    var name = $("#name").val();
+                    $("table").text(name);
+                });
+            });
+        </script>
+    </table>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="jquery.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    Enter Name : <input type="text" id="name">
+    <button id="add">ADD DATA</button>
+    <br><br>
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+        </tr>
+        <script>
+            $(document).ready(function() {
+                $("#add").click(function() {
+                    var name = $("#name").val();
+                    $("table").append("<tr><td>"+name+"</td><tr>");
+                });
+            });
+        </script>
+    </table>
+</body>
+</html> -->
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="jquery.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    Enter Name : <input type="text" id="name"><br>
+    Enter Age : <input type="text" id="age"><br>
+    <button id="add">ADD DATA</button>
+    <br>
+    <table border="1">
+        <tr>
+            <th>NAME</th>
+            <th>AGE</th>
+        </tr>
+        <script>
+            $(document).ready(function() {
+                $("#add").click(function() {
+                    var name = $("#name").val();
+                    var age = $("#age").val();
+                    $("table").append("<tr><td>"+name+"</td><td>"+age+"</td><td><button class='edit'>EDIT</button><button class='del'>DELETE</button></td><tr>");
+                        $("#name").val("").focus();
+                        $("#age").val("");
+
+                        $(".del").click(function() {
+                            $(this).closest("tr").remove();
+                        });
+
+                        $(".edit").click(function() {
+                            var name = $(this).closest("tr").find("td:first").text();
+                            var age = $(this).closest("tr").find("td:first").text();
+                            $("#name").val(name);
+                            $("#age").val(age);
+                        });
+                });
+            });
+        </script>
+    </table>
+</body>
+</html> -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script src="jquery.js"></script>
+    <title>Document</title>
+</head>
+<body>
+    Enter Last Name : <input type="text" id="lname"><br>
+    Enter First Name : <input type="text" id="fname"><br>
+    Enter Middle Name : <input type="text" id="mname"><br>
+    Enter Section : <input type="text" id="section"><br>
+    Enter Age : <input type="text" id="age"><br>
+    <input type="file" accept="image/*" id="image"><br><br>
+    <button id="add">ADD DATA</button>
+    <button id="update">UPDATE</button>
+    <br>
+    <table border="1">
+        <tr>
+            <th>LAST NAME</th>
+            <th>FIRST NAME</th>
+            <th>MIDDLE NAME</th>
+            <th>SECTION</th>
+            <th>AGE</th>
+            <th>IMAGE</th>
+        </tr>
+        <script>
+            $(document).ready(function() {
+
+                var row;
+
+                $("#add").click(function() {
+                    var lname = $("#lname").val();
+                    var fname = $("#fname").val();
+                    var mname = $("#mname").val();
+                    var section = $("#section").val();
+                    var age = $("#age").val();
+                    var image = $("#image").val();
+
+                    $("table").append("<tr><td>" + lname +
+                        "</td><td>" + fname +
+                        "</td><td>" + mname +
+                        "</td><td>" + section + 
+                        "</td><td>" + age + 
+                        "</td><td>" + image + 
+                        "</td><td><button class='edit'>EDIT</button><button class='del'>DELETE</button></td><tr>");
+
+                        $("#lname").val("").focus();
+                        $("#fname").val("").focus();
+                        $("#mname").val("").focus();
+                        $("#section").val("");
+                        $("#age").val("");
+                        $("#image").val("");
+
+                        $(".del").click(function() {
+                            $(this).closest("tr").remove();
+                        });
+
+                        $(".edit").click(function() {
+                            var lname = $(this).closest("tr").find("td:first").text();
+                            var fname = $(this).closest("tr").find("td:first").text();
+                            var mname = $(this).closest("tr").find("td:first").text();
+                            var section = $(this).closest("tr").find("td:first").text();
+                            var age = $(this).closest("tr").find("td:eq(1)").text();
+                            var image = $(this).closest("tr").find("td:eq(2)").text();
+                            
+                            $("#lname").val(lname);
+                            $("#fname").val(fname);
+                            $("#mname").val(mname);
+                            $("#section").val(section);
+                            $("#age").val(age);
+                            $("#image").val(image);
+
+                            row = $(this).closest("tr");
+                        });
+                });
+
+                $("update").click(function() {
+                    var lname = $("#lname").val();
+                    var fname = $("#fname").val();
+                    var mname = $("#mname").val();
+                    var section = $("#section").val();
+                    var age = $("#age").val();
+                    var image = $("#iamge").val();
+
+                    row.find("td:eq(0)").text(lname);
+                    row.find("td:eq(1)").text(fname);
+                    row.find("td:eq(2)").text(mname);
+                    row.find("td:eq(3)").text(section);
+                    row.find("td:eq(4)").text(age);
+                    row.find("td:eq(5)").text(image);
+                });
+            });
+        </script>
+    </table>
+</body>
+</html>
